@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Hand Game</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="container">
+
+      <!-- Mirrored webcam feed and hand-dot canvas -->
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- Score (top-left) -->
+      <div id="score-box">Score: <span id="score-value">0</span></div>
+
+      <!-- Question (top-center) -->
+      <div id="question-box">
+        <p id="question-text"></p>
+      </div>
+
+      <!-- Left answer zone (Option A) -->
+      <div class="zone" id="zone-left">
+        <span class="zone-label">A</span>
+        <p class="zone-option" id="option-a-text"></p>
+        <p class="zone-hint">Turn head here &amp; hold 1.5s</p>
+        <div class="zone-timer-track">
+          <div class="zone-timer-bar" id="timer-bar-left"></div>
+        </div>
+      </div>
+
+      <!-- Right answer zone (Option B) -->
+      <div class="zone" id="zone-right">
+        <span class="zone-label">B</span>
+        <p class="zone-option" id="option-b-text"></p>
+        <p class="zone-hint">Turn head here &amp; hold 1.5s</p>
+        <div class="zone-timer-track">
+          <div class="zone-timer-bar" id="timer-bar-right"></div>
+        </div>
+      </div>
+
+      <!-- Feedback overlay (correct / wrong) -->
+      <div id="feedback"></div>
+
+      <!-- Loading / error status -->
+      <div id="status">Loading face tracker...</div>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
